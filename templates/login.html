@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>लॉगिन - AI Rural Chatbot</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Top Header Bar with Icons -->
+    <div class="top-header-bar">
+        <div class="header-icons">
+            <button class="header-icon-btn" id="langToggleTop" onclick="toggleLanguage()" title="भाषा बदलें / Change Language">
+                <span id="langText">हिं</span>
+            </button>
+            <button class="header-icon-btn" onclick="window.location.href='/chat'" title="चैट / Chat">
+                <i class="fas fa-comments"></i>
+            </button>
+            <button class="header-icon-btn" onclick="alert('Help & Support coming soon!')" title="सहायता / Help">
+                <i class="fas fa-question-circle"></i>
+            </button>
+            <button class="header-icon-btn" onclick="window.location.href='/register'" title="रजिस्टर / Register">
+                <i class="fas fa-user-plus"></i>
+            </button>
+            <button class="header-icon-btn" onclick="alert('Settings coming soon!')" title="सेटिंग्स / Settings">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+    </div>
+    
+    <div class="login-container">
+        <div class="login-box">
+            <h1 id="appTitle">🌾 AI Rural Chatbot</h1>
+            <h2 id="loginTitle">लॉगिन करें / Login</h2>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="ईमेल / Email" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="पासवर्ड / Password" required>
+                </div>
+                
+                <button type="submit" class="btn-primary" id="loginBtn">लॉगिन / Login</button>
+            </form>
+            
+            <p class="switch-form" id="switchText">
+                नया उपयोगकर्ता? / New User? 
+                <a href="/register" id="registerLink">रजिस्टर करें / Register</a>
+            </p>
+            
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        let currentLanguage = 'hi';
+        
+        function toggleLanguage() {
+            const langText = document.getElementById('langText');
+            const loginTitle = document.getElementById('loginTitle');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const loginBtn = document.getElementById('loginBtn');
+            const switchText = document.getElementById('switchText');
+            const registerLink = document.getElementById('registerLink');
+            
+            if (currentLanguage === 'hi') {
+                currentLanguage = 'en';
+                langText.textContent = 'हिं';
+                loginTitle.textContent = 'Login';
+                emailInput.placeholder = 'Email';
+                passwordInput.placeholder = 'Password';
+                loginBtn.textContent = 'Login';
+                switchText.innerHTML = 'New User? <a href="/register" id="registerLink">Register</a>';
+            } else {
+                currentLanguage = 'hi';
+                langText.textContent = 'EN';
+                loginTitle.textContent = 'लॉगिन करें';
+                emailInput.placeholder = 'ईमेल';
+                passwordInput.placeholder = 'पासवर्ड';
+                loginBtn.textContent = 'लॉगिन';
+                switchText.innerHTML = 'नया उपयोगकर्ता? <a href="/register" id="registerLink">रजिस्टर करें</a>';
+            }
+        }
+        
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ email, password })
+            });
+            
+            const data = await response.json();
+            const messageDiv = document.getElementById('message');
+            
+            if (data.success) {
+                messageDiv.className = 'message success';
+                messageDiv.textContent = data.message;
+                setTimeout(() => {
+                    window.location.href = '/chat';
+                }, 1000);
+            } else {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = data.message;
+            }
+        });
+    </script>
+</body>
+</html>

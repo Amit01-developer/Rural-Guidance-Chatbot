@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शिक्षा मार्गदर्शन - AI Education Guidance Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #0f172a;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-warm: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Enhanced Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: -4px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a:hover {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Enhanced Hero Section */
+        .hero {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,101.3C1248,85,1344,75,1392,69.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .hero-feature i {
+            font-size: 1.5rem;
+        }
+
+        /* Enhanced Chat Section */
+        .chat-section {
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            margin: -60px auto 80px;
+            overflow: hidden;
+            max-width: 1100px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .chat-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .chat-avatar {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+        }
+
+        .chat-header-info h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .chat-header-info p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .voice-controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        .voice-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: none;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .voice-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 24px 32px;
+            background: linear-gradient(to bottom, #f8fafc, white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .quick-btn {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+        }
+
+        .quick-btn:hover {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .chat-messages {
+            height: 500px;
+            overflow-y: auto;
+            padding: 32px;
+            background: #f8fafc;
+            scroll-behavior: smooth;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .message {
+            margin-bottom: 24px;
+            display: flex;
+            gap: 12px;
+            animation: messageSlide 0.3s ease;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+
+        .bot-message .message-avatar {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .user-message .message-avatar {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+
+        .message-content {
+            flex: 1;
+            max-width: 75%;
+        }
+
+        .message-bubble {
+            padding: 16px 20px;
+            border-radius: 16px;
+            line-height: 1.6;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .bot-message .message-bubble {
+            background: white;
+            border: 1px solid var(--border);
+            border-top-left-radius: 4px;
+        }
+
+        .user-message {
+            flex-direction: row-reverse;
+        }
+
+        .user-message .message-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .user-message .message-bubble {
+            background: var(--gradient-primary);
+            color: white;
+            border-top-right-radius: 4px;
+        }
+
+        .message-time {
+            display: block;
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 16px 20px;
+            background: white;
+            border-radius: 16px;
+            border-top-left-radius: 4px;
+            width: fit-content;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .typing-indicator span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--text-light);
+            border-radius: 50%;
+            margin: 0 2px;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .chat-input-container {
+            padding: 24px 32px;
+            background: white;
+            border-top: 1px solid var(--border);
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 16px 24px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .input-voice-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .input-voice-btn:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .input-voice-btn.recording {
+            animation: recordPulse 1.5s infinite;
+        }
+
+        @keyframes recordPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 15px rgba(239, 68, 68, 0);
+            }
+        }
+
+        .send-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 16px 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .send-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Enhanced Features Section */
+        .features {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, white, #f8fafc);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 2.75rem;
+            margin-bottom: 16px;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 2rem;
+            color: white;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-card:nth-child(2) .feature-icon {
+            background: var(--gradient-secondary);
+        }
+
+        .feature-card:nth-child(3) .feature-icon {
+            background: var(--gradient-success);
+        }
+
+        .feature-card:nth-child(4) .feature-icon {
+            background: var(--gradient-warm);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .feature-card h4 {
+            font-size: 1.1rem;
+            margin: 24px 0 12px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-card ul li {
+            padding: 10px 0;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .feature-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-card ul li::before {
+            content: '✓';
+            width: 24px;
+            height: 24px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .feature-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .feature-card a:hover {
+            color: var(--primary-dark);
+            gap: 10px;
+        }
+
+        /* Enhanced Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.75rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-contact-item i {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 8px;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            padding: 16px 24px;
+            background: white;
+            color: var(--text);
+            border-radius: 12px;
+            box-shadow: var(--shadow-xl);
+            z-index: 1001;
+            display: none;
+            min-width: 300px;
+            border-left: 4px solid var(--success);
+            animation: slideInRight 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification.success {
+            border-left-color: var(--success);
+        }
+
+        .notification.error {
+            border-left-color: var(--danger);
+        }
+
+        .notification.info {
+            border-left-color: var(--primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            nav ul {
+                gap: 8px;
+            }
+
+            nav a {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                padding: 80px 0 60px;
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-features {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .chat-section {
+                margin: -40px 16px 40px;
+                border-radius: 16px;
+            }
+
+            .chat-messages {
+                height: 400px;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Header layout (keeps your existing header styles if any) */
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    background: #2f7a2f; /* darker green bar like your screenshot */
+    color: white;
+    border-bottom: 4px solid rgba(0,0,0,0.06);
+}
+
+/* Left area */
+.header-left h1 {
+    font-size: 1.1rem;
+    margin: 0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Right area: icon group */
+.header-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Circular icon buttons */
+.icon-btn {
+    background: rgba(255,255,255,0.08);
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+    color: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+.icon-btn:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.12);
+}
+
+/* Language pill style to match round pressed look in the image */
+.lang-pill {
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.18);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 24px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.lang-pill:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.16);
+}
+
+/* Active/recording state for voice button */
+.icon-btn.recording {
+    box-shadow: 0 0 0 6px rgba(255,0,0,0.12);
+    transform: scale(1.05);
+}
+
+/* Small responsive tweak */
+@media (max-width: 520px) {
+    .icon-btn { width: 38px; height: 38px; font-size:16px; }
+    .lang-pill { padding: 6px 10px; }
+}
+
+    </style>
+</head>
+<body>
+    <div id="notification" class="notification"></div>
+    
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>शिक्षा मार्गदर्शन</h1>
+                    <p>AI-Powered Education Platform</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-home"></i> होम</a></li>
+                    <li><a href="#chat"><i class="fas fa-comments"></i> चैट</a></li>
+                    <li><a href="#resources"><i class="fas fa-book"></i> संसाधन</a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle"></i> जानकारी</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-robot"></i>
+                    AI-Powered Education Guidance
+                </div>
+                <h2>अपने शिक्षा लक्ष्यों को<br>साकार करें 🎯</h2>
+                <p>आर्टिफिशियल इंटेलिजेंस से संचालित शिक्षा मार्गदर्शन प्लेटफॉर्म। हम आपको सही करियर चुनने और सफलता पाने में मदद करेंगे।</p>
+                <div class="hero-buttons">
+                    <a href="#chat" class="btn btn-primary">
+                        <i class="fas fa-comment-dots"></i>
+                        अभी बात करें
+                    </a>
+                    <a href="#resources" class="btn btn-outline">
+                        <i class="fas fa-book-open"></i>
+                        संसाधन देखें
+                    </a>
+                </div>
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <i class="fas fa-check-circle"></i>
+                        24/7 उपलब्ध
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-brain"></i>
+                        AI-Powered
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-language"></i>
+                        Hindi Support
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-lock"></i>
+                        100% मुफ्त
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="chat-section" id="chat">
+    <header class="chat-header">
+    <div class="header-left">
+        <h1>🌾 AI Rural Assistant</h1>
+    </div>
+
+    <div class="header-right">
+        <!-- Language Toggle (styled circular pill) -->
+        <div class="language-toggle">
+            <button id="langToggle" class="lang-pill" title="Language" onclick="toggleLanguage()">
+                <span id="langText">हिं</span>
+            </button>
+        </div>
+
+        <!-- Icons in the order from the image: mic, attachment, profile, logout -->
+        <button class="icon-btn" id="voiceBtn" onclick="toggleVoice()" title="बोलकर पूछें / Voice">
+            <span id="voiceIcon">🎤</span>
+        </button>
+
+        <button class="icon-btn" onclick="document.getElementById('fileInput').click()" title="फ़ाइल अपलोड करें">
+            📎
+        </button>
+        <input type="file" id="fileInput" style="display: none" onchange="uploadFile(event)">
+
+        <button class="icon-btn" id="profileBtn" onclick="toggleProfile()" title="प्रोफ़ाइल">
+            👤
+        </button>
+
+        <button class="icon-btn" id="logoutBtn" onclick="logout()" title="लॉगआउट">
+            🚪
+        </button>
+    </div>
+</header>
+
+        
+        <div class="quick-actions">
+            <button class="quick-btn" data-msg="मुझे 10वीं के बाद कोर्सेज के बारे में बताएं">
+                <i class="fas fa-school"></i> 10वीं के बाद
+            </button>
+            <button class="quick-btn" data-msg="12वीं के बाद कौन सा कोर्स चुनूं?">
+                <i class="fas fa-graduation-cap"></i> 12वीं के बाद
+            </button>
+            <button class="quick-btn" data-msg="सरकारी छात्रवृत्ति कैसे प्राप्त करें?">
+                <i class="fas fa-award"></i> छात्रवृत्ति
+            </button>
+            <button class="quick-btn" data-msg="प्रतियोगी परीक्षाओं की तैयारी कैसे करें?">
+                <i class="fas fa-file-alt"></i> प्रतियोगी परीक्षाएं
+            </button>
+            <button class="quick-btn" data-msg="ऑनलाइन कोर्सेज के बारे में बताएं">
+                <i class="fas fa-laptop-code"></i> ऑनलाइन कोर्स
+            </button>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-bubble">
+                        <strong>नमस्ते! 🙏</strong><br><br>
+                        मैं आपका AI शिक्षा सहायक हूं। मैं आपकी निम्नलिखित में मदद कर सकता हूं:<br><br>
+                        ✅ <strong>शैक्षिक मार्गदर्शन</strong> - सही कोर्स और करियर चुनने में<br>
+                        ✅ <strong>कॉलेज जानकारी</strong> - भारत के शीर्ष कॉलेजों के बारे में<br>
+                        ✅ <strong>छात्रवृत्ति</strong> - विभिन्न स्कॉलरशिप योजनाओं की जानकारी<br>
+                        ✅ <strong>प्रतियोगी परीक्षाएं</strong> - तैयारी के टिप्स और संसाधन<br>
+                        ✅ <strong>ऑनलाइन कोर्सेज</strong> - मुफ्त और पेड कोर्सेज की जानकारी<br><br>
+                        आप ऊपर दिए गए बटन से quick questions पूछ सकते हैं, या नीचे टाइप/बोलकर कुछ भी पूछ सकते हैं! 🎤
+                    </div>
+                    <span class="message-time">अभी</span>
+                </div>
+            </div>
+            <div class="typing-indicator" id="typingIndicator">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <div class="chat-input">
+                <input type="text" id="userInput" placeholder="अपना सवाल यहाँ लिखें...">
+                <button class="input-voice-btn" id="voiceInputBtn" title="बोलकर पूछें">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="send-btn" id="sendButton">
+                    <i class="fas fa-paper-plane"></i>
+                    भेजें
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="resources">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">हमारी सेवाएं</span>
+                <h2 class="section-title">हम आपकी कैसे मदद करेंगे 🚀</h2>
+                <p class="section-description">
+                    हमारा AI-powered प्लेटफॉर्म आपको व्यक्तिगत शैक्षिक मार्गदर्शन प्रदान करता है
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>📖 शैक्षिक मार्गदर्शन</h3>
+                    <p>आपकी रुचियों और क्षमताओं के आधार पर सही शैक्षिक मार्ग चुनने में मदद। विभिन्न स्ट्रीम और कोर्सेज की विस्तृत जानकारी।</p>
+                    <h4>हम क्या प्रदान करते हैं:</h4>
+                    <ul>
+                        <li>व्यक्तिगत करियर सलाह</li>
+                        <li>स्किल असेसमेंट टूल्स</li>
+                        <li>इंडस्ट्री ट्रेंड्स की जानकारी</li>
+                        <li>करियर पाथवे मैपिंग</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>🏛 कॉलेज और विश्वविद्यालय</h3>
+                    <p>भारत के शीर्ष कॉलेजों और विश्वविद्यालयों की जानकारी। प्रवेश प्रक्रिया, योग्यता, महत्वपूर्ण तिथियाँ और कटऑफ।</p>
+                    <h4>🔹 भारत के शीर्ष कॉलेज:</h4>
+                    <ul>
+                        <li>IITs (Indian Institutes of Technology)</li>
+                        <li>NITs (National Institutes of Technology)</li>
+                        <li>AIIMS (Medical)</li>
+                        <li>Delhi University (DU)</li>
+                        <li>BHU – Banaras Hindu University</li>
+                    </ul>
+                    <h4>🔹 आधिकारिक लिंक:</h4>
+                    <ul>
+                        <li><a href="https://cuet.samarth.ac.in" target="_blank">CUET Official Site <i class="fas fa-external-link-alt"></i></a></li>
+                        <li><a href="https://jeemain.nta.ac.in" target="_blank">JEE Main Official Site <i class="fas fa-external-link-alt"></i></a></li>
+                        <li><a href="https://neet.nta.nic.in" target="_blank">NEET Official Site <i class="fas fa-external-link-alt"></i></a></li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>💻 ऑनलाइन शिक्षा</h3>
+                    <p>मुफ्त और सशुल्क ऑनलाइन कोर्सेज की जानकारी। SWAYAM, NPTEL और अन्य प्लेटफॉर्म्स पर उपलब्ध कोर्सेज।</p>
+                    <h4>🔹 फ्री कोर्स प्लेटफॉर्म्स:</h4>
+                    <ul>
+                        <li>SWAYAM – भारत सरकार का फ्री प्लेटफॉर्म</li>
+                        <li>NPTEL – IIT/IISc के टेक्निकल कोर्सेज</li>
+                        <li>Coursera Free Courses</li>
+                        <li>Udemy Free Courses</li>
+                    </ul>
+                    <h4>🔹 लोकप्रिय कोर्सेज:</h4>
+                    <ul>
+                        <li><a href="https://swayam.gov.in/explorer" target="_blank">SWAYAM Courses <i class="fas fa-external-link-alt"></i></a></li>
+                        <li><a href="https://nptel.ac.in/courses" target="_blank">NPTEL Courses <i class="fas fa-external-link-alt"></i></a></li>
+                        <li><a href="https://www.coursera.org/courses?query=free" target="_blank">Coursera Free <i class="fas fa-external-link-alt"></i></a></li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>📈 करियर परामर्श</h3>
+                    <p>विभिन्न करियर विकल्पों और उनकी संभावनाओं की जानकारी। भविष्य में मांग वाले करियर का विश्लेषण।</p>
+                    <h4>हम क्या ऑफर करते हैं:</h4>
+                    <ul>
+                        <li>इंडस्ट्री एक्सपर्ट्स से सलाह</li>
+                        <li>सैलरी ट्रेंड्स एनालिसिस</li>
+                        <li>फ्यूचर जॉब मार्केट इनसाइट्स</li>
+                        <li>स्किल डेवलपमेंट रोडमैप</li>
+                    </ul>
+                    <h4>🔹 ट्रेंडिंग करियर:</h4>
+                    <ul>
+                        <li>Artificial Intelligence & ML</li>
+                        <li>Data Science</li>
+                        <li>Cyber Security</li>
+                        <li>Digital Marketing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="about">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>शिक्षा मार्गदर्शन</h3>
+                    <p>AI-powered शिक्षा मार्गदर्शन प्लेटफॉर्म जो छात्रों को सही शैक्षिक निर्णय लेने और अपने करियर लक्ष्यों को प्राप्त करने में मदद करता है।</p>
+                    <div class="footer-contact">
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 8052053578</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>mr.amit16chaurasiya@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="#home"><i class="fas fa-home"></i> होम</a>
+                        <a href="#chat"><i class="fas fa-comments"></i> चैट</a>
+                        <a href="#resources"><i class="fas fa-book"></i> संसाधन</a>
+                        <a href="#about"><i class="fas fa-info-circle"></i> जानकारी</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>सेवाएं</h4>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-graduation-cap"></i> शैक्षिक मार्गदर्शन</a>
+                        <a href="#"><i class="fas fa-university"></i> कॉलेज जानकारी</a>
+                        <a href="#"><i class="fas fa-award"></i> छात्रवृत्ति</a>
+                        <a href="#"><i class="fas fa-laptop-code"></i> ऑनलाइन कोर्स</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-shield-alt"></i> गोपनीयता नीति</a>
+                        <a href="#"><i class="fas fa-file-contract"></i> सेवा की शर्तें</a>
+                        <a href="#"><i class="fas fa-question-circle"></i> सहायता</a>
+                        <a href="#"><i class="fas fa-envelope"></i> संपर्क करें</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 शिक्षा मार्गदर्शन. सर्वाधिकार सुरक्षित. | Made with ❤ for Indian Students</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Language toggle ---
+function toggleLanguage() {
+    const langText = document.getElementById('langText');
+    if (langText.textContent.trim() === 'हिं') {
+        langText.textContent = 'EN';
+        showToast('Language switched to English');
+    } else {
+        langText.textContent = 'हिं';
+        showToast('भाषा हिंदी पर सेट');
+    }
+}
+
+// --- Voice toggle (toggle recording simulation) ---
+let isRecording = false;
+function toggleVoice() {
+    const btn = document.getElementById('voiceBtn');
+    const icon = document.getElementById('voiceIcon');
+    if (!isRecording) {
+        isRecording = true;
+        btn.classList.add('recording');
+        icon.textContent = '⏺️';
+        showToast('🎤 रिकॉर्डिंग चालू...');
+        // simulate short recording then auto-insert sample text (like your previous code)
+        setTimeout(() => {
+            isRecording = false;
+            btn.classList.remove('recording');
+            icon.textContent = '🎤';
+            // put a sample question in the input (if present)
+            const input = document.getElementById('userInput');
+            if (input) input.value = "मुझे इंजीनियरिंग कोर्सेज के बारे में बताएं";
+            showToast('✅ आपका संदेश तैयार किया गया');
+        }, 2000);
+    } else {
+        isRecording = false;
+        btn.classList.remove('recording');
+        icon.textContent = '🎤';
+        showToast('रिकॉर्डिंग बंद');
+    }
+}
+
+// --- Upload file handler ---
+function uploadFile(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    // show filename in chat input area if you have a preview element
+    const preview = document.getElementById('filePreview');
+    const fileNameSpan = document.getElementById('fileName');
+    if (preview && fileNameSpan) {
+        fileNameSpan.textContent = file.name;
+        preview.style.display = 'flex';
+    }
+    showToast('📎 फ़ाइल चुनी गई: ' + file.name);
+}
+
+// helper to clear preview (if you added preview area)
+function clearFile() {
+    const preview = document.getElementById('filePreview');
+    if (preview) preview.style.display = 'none';
+    const input = document.getElementById('fileInput');
+    if (input) input.value = '';
+}
+
+// --- Profile toggle (simple) ---
+function toggleProfile() {
+    const sidebar = document.getElementById('profileSidebar');
+    if (!sidebar) return;
+    if (sidebar.style.display === 'block') sidebar.style.display = 'none';
+    else sidebar.style.display = 'block';
+}
+
+// --- Logout (simple demo) ---
+function logout() {
+    showToast('आप लॉगआउट हो रहे हैं...');
+    // implement your logout redirect or form submit here
+    setTimeout(() => {
+        // example: window.location.href = '/logout';
+    }, 600);
+}
+
+// --- lightweight toast notification used above ---
+function showToast(msg, ms = 2000) {
+    // if you have #notification element use that, otherwise fallback to alert
+    const existing = document.getElementById('notification');
+    if (existing) {
+        existing.textContent = msg;
+        existing.style.display = 'block';
+        existing.style.opacity = '1';
+        setTimeout(() => existing.style.display = 'none', ms);
+    } else {
+        console.log('Toast:', msg);
+    }
+}
+
+        // Notification System
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Chat Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatMessages = document.getElementById('chatMessages');
+            const userInput = document.getElementById('userInput');
+            const sendButton = document.getElementById('sendButton');
+            const voiceInputBtn = document.getElementById('voiceInputBtn');
+            const quickButtons = document.querySelectorAll('.quick-btn');
+            const typingIndicator = document.getElementById('typingIndicator');
+            
+            // Language setting (default Hindi)
+            let currentLanguage = 'hi';
+            
+            // Language toggle if exists
+            const langToggle = document.getElementById('langToggle');
+            if (langToggle) {
+                langToggle.addEventListener('click', function() {
+                    currentLanguage = currentLanguage === 'hi' ? 'en' : 'hi';
+                    this.textContent = currentLanguage === 'hi' ? 'EN' : 'हिं';
+                    showNotification(`Language changed to ${currentLanguage === 'hi' ? 'Hindi' : 'English'}`, 'success');
+                });
+            }
+            
+            // Enhanced Bot Responses
+            const botResponses = {
+                "10th": [
+                    "10वीं के बाद आपके पास कई विकल्प हैं:\n\n✅ Science Stream (PCM/PCB)\n✅ Commerce Stream\n✅ Arts/Humanities Stream\n✅ Vocational Courses\n✅ ITI/Polytechnic\n\nआप किस क्षेत्र में रुचि रखते हैं? मैं और विस्तार से बता सकता हूं! 🎓",
+                ],
+                "12th": [
+                    "12वीं के बाद के लोकप्रिय कोर्सेज:\n\n🔹 Engineering (B.Tech/BE)\n🔹 Medical (MBBS/BDS)\n🔹 Law (LLB)\n🔹 Commerce (B.Com/BBA)\n🔹 Arts (BA)\n🔹 Design (B.Des)\n🔹 Management (BBA)\n\nआपने 12वीं में कौन सा stream लिया है?",
+                ],
+                "scholarship": [
+                    "भारत में उपलब्ध प्रमुख छात्रवृत्तियां:\n\n💰 National Scholarship Portal\n💰 PM Scholarship Scheme\n💰 Merit-cum-Means Scholarship\n💰 Minority Scholarship\n💰 State Government Scholarships\n\nकिसी specific scholarship के बारे में जानना चाहते हैं?",
+                ],
+                "exam": [
+                    "प्रतियोगी परीक्षाओं की तैयारी के टिप्स:\n\n📚 नियमित अध्ययन समय सारणी बनाएं\n📚 Previous Year Papers solve करें\n📚 Mock Tests regularly दें\n📚 Current Affairs पढ़ें\n📚 Notes बनाएं और revise करें\n\nकौन सी परीक्षा की तैयारी कर रहे हैं?",
+                ],
+                "online": [
+                    "मुफ्त ऑनलाइन learning platforms:\n\n💻 SWAYAM - swayam.gov.in\n💻 NPTEL - nptel.ac.in\n💻 Coursera Free Courses\n💻 edX Free Courses\n💻 Khan Academy\n\nकिस विषय में कोर्स चाहिए?",
+                ],
+                "default": [
+                    "यह एक बहुत अच्छा सवाल है! मैं आपको इसके बारे में विस्तार से बताता हूं... 🤔",
+                    "मुझे इस विषय में आपकी मदद करने में खुशी होगी। कृपया थोड़ा और विस्तार से बताएं। 📝",
+                    "आपके इस प्रश्न के लिए मेरे पास उपयोगी जानकारी है। क्या आप specific details चाहते हैं? 💡",
+                ]
+            };
+            
+            // Send message function
+            async function sendMessage() {
+                const message = userInput.value.trim();
+                if (message === '') return;
+                
+                // Add user message
+                addMessage(message, 'user');
+                userInput.value = '';
+                
+                // Show typing indicator
+                typingIndicator.style.display = 'block';
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                
+                try {
+                    // Call backend API
+                    const response = await fetch('/api/chat', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            message: message,
+                            language: currentLanguage
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    typingIndicator.style.display = 'none';
+                    
+                    if (data.success) {
+                        addMessage(data.response, 'bot');
+                    } else {
+                        addMessage('क्षमा करें, कुछ गलत हो गया। कृपया पुनः प्रयास करें। 🙏', 'bot');
+                        showNotification('❌ Error: ' + (data.message || 'Unknown error'), 'error');
+                    }
+                } catch (error) {
+                    typingIndicator.style.display = 'none';
+                    console.error('Error:', error);
+                    addMessage('क्षमा करें, सर्वर से कनेक्ट नहीं हो पा रहा। कृपया बाद में प्रयास करें। 🙏', 'bot');
+                    showNotification('❌ Connection Error: ' + error.message, 'error');
+                }
+            }
+            
+            // Get appropriate bot response
+            function getBotResponse(userMessage) {
+                const msg = userMessage.toLowerCase();
+                
+                if (msg.includes('10') || msg.includes('दसवीं')) {
+                    return botResponses["10th"][0];
+                } else if (msg.includes('12') || msg.includes('बारहवीं')) {
+                    return botResponses["12th"][0];
+                } else if (msg.includes('छात्रवृत्ति') || msg.includes('scholarship')) {
+                    return botResponses["scholarship"][0];
+                } else if (msg.includes('परीक्षा') || msg.includes('exam') || msg.includes('प्रतियोगी')) {
+                    return botResponses["exam"][0];
+                } else if (msg.includes('ऑनलाइन') || msg.includes('online') || msg.includes('course')) {
+                    return botResponses["online"][0];
+                } else {
+                    const randomIndex = Math.floor(Math.random() * botResponses["default"].length);
+                    return botResponses["default"][randomIndex];
+                }
+            }
+            
+            // Add message to chat
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}-message`;
+                
+                const avatar = document.createElement('div');
+                avatar.className = 'message-avatar';
+                avatar.innerHTML = sender === 'bot' ? '<i class="fas fa-robot"></i>' : '<i class="fas fa-user"></i>';
+                
+                const content = document.createElement('div');
+                content.className = 'message-content';
+                
+                const bubble = document.createElement('div');
+                bubble.className = 'message-bubble';
+                bubble.innerHTML = text.replace(/\n/g, '<br>');
+                
+                const time = document.createElement('span');
+                time.className = 'message-time';
+                time.textContent = getCurrentTime();
+                
+                content.appendChild(bubble);
+                content.appendChild(time);
+                messageDiv.appendChild(avatar);
+                messageDiv.appendChild(content);
+                
+                chatMessages.insertBefore(messageDiv, typingIndicator);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Get current time
+            function getCurrentTime() {
+                const now = new Date();
+                return `${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}`;
+            }
+            
+            // Event listeners
+            sendButton.addEventListener('click', sendMessage);
+            userInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Quick buttons
+            quickButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    userInput.value = this.getAttribute('data-msg');
+                    sendMessage();
+                });
+            });
+            
+            // Voice input simulation
+            let isRecording = false;
+            voiceInputBtn.addEventListener('click', function() {
+                if (!isRecording) {
+                    isRecording = true;
+                    this.classList.add('recording');
+                    this.style.background = 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
+                    showNotification('🎤 माइक्रोफोन सक्रिय... बोलिए...', 'info');
+                    
+                    setTimeout(() => {
+                        const sampleQuestions = [
+                            "मुझे इंजीनियरिंग कोर्सेज के बारे में बताएं",
+                            "मेडिकल प्रवेश परीक्षा की तैयारी कैसे करें",
+                            "आर्ट्स स्ट्रीम में करियर विकल्प क्या हैं",
+                            "सरकारी छात्रवृत्ति के लिए कैसे आवेदन करें"
+                        ];
+                        const randomQuestion = sampleQuestions[Math.floor(Math.random() * sampleQuestions.length)];
+                        userInput.value = randomQuestion;
+                        isRecording = false;
+                        voiceInputBtn.classList.remove('recording');
+                        voiceInputBtn.style.background = '';
+                        showNotification('✅ आपका संदेश टाइप किया गया है!', 'success');
+                    }, 2000);
+                }
+            });
+            
+            // Speaker button
+            document.getElementById('speakerBtn').addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('fa-volume-up')) {
+                    icon.classList.remove('fa-volume-up');
+                    icon.classList.add('fa-volume-mute');
+                    showNotification('🔇 आवाज बंद की गई', 'info');
+                } else {
+                    icon.classList.remove('fa-volume-mute');
+                    icon.classList.add('fa-volume-up');
+                    showNotification('🔊 आवाज चालू की गई', 'success');
+                }
+            });
+
+            // Smooth scroll for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

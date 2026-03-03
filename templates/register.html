@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>रजिस्टर - AI Rural Chatbot</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Top Header Bar with Icons -->
+    <div class="top-header-bar">
+        <div class="header-icons">
+            <button class="header-icon-btn" id="langToggleTop" onclick="toggleLanguage()" title="भाषा बदलें / Change Language">
+                <span id="langText">हिं</span>
+            </button>
+            <button class="header-icon-btn" onclick="window.location.href='/chat'" title="चैट / Chat">
+                <i class="fas fa-comments"></i>
+            </button>
+            <button class="header-icon-btn" onclick="alert('Help & Support coming soon!')" title="सहायता / Help">
+                <i class="fas fa-question-circle"></i>
+            </button>
+            <button class="header-icon-btn" onclick="window.location.href='/login'" title="लॉगिन / Login">
+                <i class="fas fa-sign-in-alt"></i>
+            </button>
+            <button class="header-icon-btn" onclick="alert('Settings coming soon!')" title="सेटिंग्स / Settings">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+    </div>
+    
+    <div class="login-container">
+        <div class="login-box">
+            <h1 id="appTitle">🌾 AI Rural Chatbot</h1>
+            <h2 id="registerTitle">रजिस्टर करें / Register</h2>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="नाम / Name" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="ईमेल / Email" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="पासवर्ड / Password" required>
+                </div>
+                
+                <button type="submit" class="btn-primary" id="registerBtn">रजिस्टर / Register</button>
+            </form>
+            
+            <p class="switch-form" id="switchText">
+                पहले से अकाउंट है? / Already have account? 
+                <a href="/login" id="loginLink">लॉगिन करें / Login</a>
+            </p>
+            
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+    
+    <script>
+        let currentLanguage = 'hi';
+        
+        function toggleLanguage() {
+            const langText = document.getElementById('langText');
+            const registerTitle = document.getElementById('registerTitle');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const registerBtn = document.getElementById('registerBtn');
+            const switchText = document.getElementById('switchText');
+            
+            if (currentLanguage === 'hi') {
+                currentLanguage = 'en';
+                langText.textContent = 'हिं';
+                registerTitle.textContent = 'Register';
+                nameInput.placeholder = 'Name';
+                emailInput.placeholder = 'Email';
+                passwordInput.placeholder = 'Password';
+                registerBtn.textContent = 'Register';
+                switchText.innerHTML = 'Already have account? <a href="/login" id="loginLink">Login</a>';
+            } else {
+                currentLanguage = 'hi';
+                langText.textContent = 'EN';
+                registerTitle.textContent = 'रजिस्टर करें';
+                nameInput.placeholder = 'नाम';
+                emailInput.placeholder = 'ईमेल';
+                passwordInput.placeholder = 'पासवर्ड';
+                registerBtn.textContent = 'रजिस्टर';
+                switchText.innerHTML = 'पहले से अकाउंट है? <a href="/login" id="loginLink">लॉगिन करें</a>';
+            }
+        }
+        
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            const response = await fetch('/api/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ name, email, password })
+            });
+            
+            const data = await response.json();
+            const messageDiv = document.getElementById('message');
+            
+            if (data.success) {
+                messageDiv.className = 'message success';
+                messageDiv.textContent = data.message;
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 1500);
+            } else {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = data.message;
+            }
+        });
+    </script>
+</body>
+</html>
